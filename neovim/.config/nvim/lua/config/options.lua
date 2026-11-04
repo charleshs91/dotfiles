@@ -15,3 +15,6 @@ vim.opt.swapfile = false
 vim.opt.wrap = true
 vim.opt.linebreak = true
 vim.opt.breakindent = true
+
+-- Treat hyphenated words as one word
+vim.opt.iskeyword:append("-")
