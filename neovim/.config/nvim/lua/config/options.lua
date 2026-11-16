@@ -18,3 +18,7 @@ vim.opt.breakindent = true
 
 -- Treat hyphenated words as one word
 vim.opt.iskeyword:append("-")
+
+-- Case-insensitive search, case-sensitive if pattern has uppercase
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
