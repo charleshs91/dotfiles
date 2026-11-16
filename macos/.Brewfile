@@ -92,6 +92,8 @@ brew "xcbeautify"
 brew "xcode-build-server"
 # Friendly and fast tool for sending HTTP requests
 brew "xh"
+# Process YAML, JSON, XML, CSV and properties documents from the CLI
+brew "yq"
 # Plain text note-taking assistant
 brew "zk"
 # Shell extension to navigate your filesystem faster
