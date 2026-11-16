@@ -39,6 +39,8 @@ return {
             "xcrun",
             "sourcekit-lsp",
           },
+          -- Keep C/C++/ObjC on clangd to avoid duplicate LSP results
+          filetypes = { "swift" },
         },
         lua_ls = {
           settings = {
