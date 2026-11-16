@@ -44,6 +44,6 @@ alias -s ts='$EDITOR'
 alias -s html=open
 
 ### AI agents ###
-alias opus="claude --model opus --effort medium"
-alias sonnet="claude --model sonnet --effort high"
+alias opus="claude --model opus --effort low"
+alias sonnet="claude --model sonnet --effort medium"
 alias haiku="claude --model haiku --effort high"
