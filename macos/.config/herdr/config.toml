@@ -5,7 +5,7 @@ prefix = "ctrl+s"
 [ui]
 show_agent_labels_on_pane_borders = true
 
-status_indicators = "dots"
+status_indicators = "symbols"
 [ui.toast]
 delivery = "herdr"
 
