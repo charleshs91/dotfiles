@@ -46,6 +46,11 @@ return {
           StatusLine = { bg = "none" },
           StatusLineNC = { bg = "none" },
 
+          -- Transparent tabline (bufferline also overridden in extend-bufferline.lua)
+          TabLine = { bg = "none" },
+          TabLineFill = { bg = "none" },
+          TabLineSel = { bg = "none" },
+
           -- Transparent floating windows
           NormalFloat = { bg = "none" },
           FloatBorder = { bg = "none" },
