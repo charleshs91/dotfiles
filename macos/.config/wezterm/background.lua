@@ -3,7 +3,7 @@ local M = {}
 local assets_loader = require("assets.loader")
 
 function M.setup(config)
-  local dimmer = { brightness = 0.07 }
+  local dimmer = { brightness = 0.05 }
   local opacity = 1
 
   config.background = {
