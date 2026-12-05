@@ -15,3 +15,15 @@ enabled = true
 [theme]
 name = "gruvbox"
 auto_switch = false
+
+[[keys.command]]
+key = ["cmd+alt+g"]
+type = "plugin_action"
+command = "chmarax.gitview.toggle-tab"
+description = "git view tab"
+
+[[keys.command]]
+key = ["cmd+alt+r"]
+type = "shell"
+command = "$HOME/.config/herdr/scripts/review-toggle.sh"
+description = "toggle tuicr"
