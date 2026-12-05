@@ -98,11 +98,6 @@ eval "$(atuin init zsh)"
 # bindkey '^r' _atuin_search_widget
 bindkey '^r' atuin-up-search-viins
 
-# thefuck
-if [[ -x "$(command -v thefuck)" ]]; then
-  eval "$(thefuck --alias)"
-fi
-
 # oh-my-pi completions
 eval "$(omp completions zsh)"
 
