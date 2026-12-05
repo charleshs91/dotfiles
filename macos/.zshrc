@@ -47,6 +47,11 @@ source "$HOME/.config/zsh/eza.options.sh"
 # Initialize Oh My Zsh
 source "$ZSH/oh-my-zsh.sh"
 
+# list directory contents after every cd
+autoload -Uz add-zsh-hook
+auto_ls() { ls }
+add-zsh-hook chpwd auto_ls
+
 # aliases
 source "$HOME/.config/zsh/aliases.sh"
 
