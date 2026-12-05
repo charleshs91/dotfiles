@@ -24,13 +24,14 @@ config.enable_kitty_keyboard = true
 
 -- Appearance
 config.enable_tab_bar = true
-config.hide_tab_bar_if_only_one_tab = true
+config.hide_tab_bar_if_only_one_tab = false
 config.initial_cols = 197
 config.initial_rows = 48
 config.window_decorations = "RESIZE"
 config.window_padding = { top = 0, left = 0, right = 0, bottom = 0 }
 config.window_frame = {
   font = wezterm.font({ family = "Futura" }),
+  font_size = 12,
 }
 config.inactive_pane_hsb = {
   saturation = 0.7,
