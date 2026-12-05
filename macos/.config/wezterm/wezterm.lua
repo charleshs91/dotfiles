@@ -19,6 +19,9 @@ config.line_height = 1.4
 -- config.color_scheme = "Tomorrow (dark) (terminal.sexy)"
 config.color_scheme = "GruvboxDark"
 
+-- Keyboard: kitty protocol lets apps like herdr receive Cmd shortcuts
+config.enable_kitty_keyboard = true
+
 -- Appearance
 config.enable_tab_bar = true
 config.hide_tab_bar_if_only_one_tab = true

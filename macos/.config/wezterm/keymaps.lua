@@ -7,8 +7,6 @@ function M.setup(config)
   config.disable_default_key_bindings = true
   config.leader = { key = "a", mods = "CTRL", timeout_milliseconds = 2000 }
   config.keys = {
-    { key = "r", mods = "SHIFT|SUPER", action = act.ReloadConfiguration },
-
     -- Window
     { key = "n", mods = "SHIFT|SUPER", action = act.SpawnWindow },
 
