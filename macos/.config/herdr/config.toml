@@ -18,9 +18,11 @@ auto_switch = false
 
 [[keys.command]]
 key = ["cmd+alt+g"]
-type = "plugin_action"
-command = "chmarax.gitview.toggle-tab"
-description = "git view tab"
+type = "popup"
+command = "lazygit"
+description = "run lazygit"
+width = "90%"
+height = "90%"
 
 [[keys.command]]
 key = ["cmd+alt+r"]
