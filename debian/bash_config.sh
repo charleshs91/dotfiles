@@ -27,7 +27,6 @@ fi
 
 # Atuin
 source_if_exists "$HOME/.bash-preexec.sh"
-source_if_exists "$HOME/.atuin/bin/env"
 if command -v atuin >/dev/null 2>&1; then
   eval "$(atuin init bash --disable-up-arrow)"
 fi
@@ -39,6 +38,8 @@ fi
 
 # liquidprompt
 source_if_exists "/usr/share/liquidprompt/liquidprompt"
+
+export EDITOR=nvim
 
 # custom aliases
 source_if_exists "$DEBIAN_DIR/aliases.sh"
