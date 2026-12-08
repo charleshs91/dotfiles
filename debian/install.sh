@@ -1,25 +1,79 @@
 #!/bin/bash
 
+set -euo pipefail
+
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &> /dev/null && pwd)
+source "${SCRIPT_DIR}/../lib/common.sh"
+
+SHELL_CONFIG_FILE="$HOME/.bashrc"
+
 APT_INSTALLS=(
   bat
+  btop
   curl
   eza
-  fzf
-  liquidprompt
-  fuse
-  ripgrep
   fd-find
-  btop
-  wget
+  fzf
+  git
+  liquidprompt
+  ripgrep
   stow
+  wget
+)
+
+MISE_TOOLS=(
+  atuin
+  lazygit
+  neovim
+  tree-sitter
+  zoxide
 )
 
 apt_install() {
-  APT_INSTALLS_STRING=${APT_INSTALLS[*]}
-  echo "Installing tools: ${APT_INSTALLS_STRING}"
-
+  info "Installing apt packages: ${APT_INSTALLS[*]}"
   sudo apt update
   sudo apt install -y "${APT_INSTALLS[@]}"
+}
+
+install_mise() {
+  if command -v mise > /dev/null 2>&1; then
+    return
+  fi
+
+  info "Installing mise"
+  sudo install -dm 755 /etc/apt/keyrings
+  curl -fsSL https://mise.jdx.dev/gpg-key.pub \
+    | sudo tee /etc/apt/keyrings/mise-archive-keyring.asc > /dev/null
+  echo "deb [signed-by=/etc/apt/keyrings/mise-archive-keyring.asc] https://mise.jdx.dev/deb stable main" \
+    | sudo tee /etc/apt/sources.list.d/mise.list > /dev/null
+  sudo apt update
+  sudo apt install -y mise
+}
+
+install_mise_tools() {
+  local had_atuin=0
+  if mise which atuin > /dev/null 2>&1; then
+    had_atuin=1
+  fi
+
+  info "Installing mise tools: ${MISE_TOOLS[*]}"
+  mise use -g "${MISE_TOOLS[@]}"
+
+  # Import existing bash history only on first atuin install.
+  if [[ "$had_atuin" -eq 0 ]]; then
+    mise exec -- atuin import bash || warn "atuin import bash failed"
+  fi
+}
+
+install_bash_preexec() {
+  # Required for atuin in bash.
+  local target="$HOME/.bash-preexec.sh"
+  if [[ -f "$target" ]]; then
+    return
+  fi
+
+  info "Installing bash-preexec"
+  curl -fsSL https://raw.githubusercontent.com/rcaloras/bash-preexec/master/bash-preexec.sh -o "$target"
 }
 
 append_line_if_missing() {
@@ -36,88 +90,18 @@ append_line_if_missing() {
   printf '%s\n' "$line" >> "$SHELL_CONFIG_FILE"
 }
 
-install_neovim() {
-  mise use -g tree-sitter
-
-  if command -v nvim > /dev/null 2>&1 || [[ -x "$HOME/.local/bin/nvim" ]]; then
-    return
-  fi
-
-  local tmp_file
-  tmp_file=$(mktemp) || return
-
-  local status
-
-  if ! mkdir -p "$HOME/.local/bin"; then
-    rm -f "$tmp_file"
-    return 1
-  fi
-
-  if wget -O "$tmp_file" https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.appimage; then
-    install -m 755 "$tmp_file" "$HOME/.local/bin/nvim"
-    status=$?
-  else
-    status=$?
-  fi
-  rm -f "$tmp_file"
-
-  return "$status"
-}
-
-install_mise() {
-  if ! command -v mise > /dev/null 2>&1; then
-    sudo install -dm 755 /etc/apt/keyrings
-    curl -fSs https://mise.jdx.dev/gpg-key.pub | sudo tee /etc/apt/keyrings/mise-archive-keyring.asc 1> /dev/null
-    echo "deb [signed-by=/etc/apt/keyrings/mise-archive-keyring.asc] https://mise.jdx.dev/deb stable main" | sudo tee /etc/apt/sources.list.d/mise.list
-    sudo apt update -y
-    sudo apt install -y mise
-  fi
-}
-
-install_atuin() {
-  if ! command -v atuin > /dev/null 2>&1; then
-    # bash-preexec: required for using atuin in bash.
-    curl https://raw.githubusercontent.com/rcaloras/bash-preexec/master/bash-preexec.sh -o "$HOME/.bash-preexec.sh"
-    # Install atuin
-    curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh
-
-    if [[ -x "$HOME/.atuin/bin/atuin" ]]; then
-      "$HOME/.atuin/bin/atuin" import bash
-    elif command -v atuin > /dev/null 2>&1; then
-      atuin import bash
-    fi
-  fi
-}
-
-install_zoxide() {
-  if ! command -v zoxide > /dev/null 2>&1; then
-    curl -sSfL https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh | sh
-    # export PATH='$HOME/.local/bin:$PATH'
-  fi
-}
-
 main() {
-  SHELL_CONFIG_FILE="$HOME/.bashrc"
-
-  # Source - https://stackoverflow.com/a/246128
-  SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &> /dev/null && pwd)
-
   # Preserve any existing shell config and only add our source line once.
   touch "$SHELL_CONFIG_FILE"
 
   apt_install
   install_mise
-  install_neovim
-  install_atuin
-  install_zoxide
+  install_mise_tools
+  install_bash_preexec
 
-  mise use -g lazygit
+  append_line_if_missing "source \"${SCRIPT_DIR}/bash_config.sh\""
 
-  CUSTOM_CONFIG_FILENAME="bash_config.sh"
-  SOURCE_LINE="source \"${SCRIPT_DIR}/${CUSTOM_CONFIG_FILENAME}\""
-  append_line_if_missing "$SOURCE_LINE"
-
-  echo "Shell config updated. Restart your shell or run: source '$SHELL_CONFIG_FILE'"
+  info "Shell config updated. Restart your shell or run: source '$SHELL_CONFIG_FILE'"
 }
 
-main
+main "$@"

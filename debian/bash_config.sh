@@ -15,7 +15,7 @@ prepend_path() {
   esac
 }
 
-KDSHELL_DIR="$(script_dir)"
+DEBIAN_DIR="$(script_dir)"
 
 # Atuin
 source_if_exists "$HOME/.bash-preexec.sh"
@@ -39,4 +39,4 @@ fi
 source_if_exists "/usr/share/liquidprompt/liquidprompt"
 
 # custom aliases
-source_if_exists "$KDSHELL_DIR/aliases.sh"
+source_if_exists "$DEBIAN_DIR/aliases.sh"
