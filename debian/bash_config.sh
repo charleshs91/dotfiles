@@ -17,6 +17,13 @@ prepend_path() {
 
 DEBIAN_DIR="$(script_dir)"
 
+prepend_path "$HOME/.local/bin"
+
+# mise (first: provides atuin, zoxide, nvim, lazygit)
+if command -v mise >/dev/null 2>&1; then
+  eval "$(mise activate bash)"
+fi
+
 # Atuin
 source_if_exists "$HOME/.bash-preexec.sh"
 source_if_exists "$HOME/.atuin/bin/env"
@@ -25,14 +32,8 @@ if command -v atuin >/dev/null 2>&1; then
 fi
 
 # zoxide
-prepend_path "$HOME/.local/bin"
 if command -v zoxide >/dev/null 2>&1; then
   eval "$(zoxide init --cmd j bash)"
-fi
-
-# mise
-if command -v mise >/dev/null 2>&1; then
-  eval "$(mise activate bash)"
 fi
 
 # liquidprompt
