@@ -61,7 +61,7 @@ install_mise_tools() {
   mise use -g "${MISE_TOOLS[@]}"
 
   # Import existing bash history only on first atuin install.
-  if [[ "$had_atuin" -eq 0 ]]; then
+  if [[ "$had_atuin" -eq 0 && -s "$HOME/.bash_history" ]]; then
     mise exec -- atuin import bash || warn "atuin import bash failed"
   fi
 }
