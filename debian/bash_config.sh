@@ -5,6 +5,7 @@ script_dir() {
 }
 
 source_if_exists() {
+  # shellcheck disable=SC1090 # caller passes the path
   [[ -f "$1" ]] && source "$1"
 }
 

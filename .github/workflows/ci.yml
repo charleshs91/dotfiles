@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bash syntax
+        run: |
+          for f in lib/*.sh scripts/*.sh debian/*.sh; do
+            bash -n "$f"
+          done
+
+      - name: ShellCheck
+        run: |
+          shellcheck lib/*.sh scripts/*.sh debian/*.sh \
+            macos/.config/herdr/scripts/review-toggle.sh
+
+      - name: StyLua
+        uses: JohnnyMorganz/stylua-action@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          version: latest
+          args: --check neovim/.config/nvim macos/.config/wezterm
+
+      - name: actionlint
+        run: |
+          bash <(curl -fsSL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash)
+          ./actionlint -color
+
+  stow:
+    name: Stow dry-run (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install stow
+        run: |
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            brew install stow
+          else
+            sudo apt-get update && sudo apt-get install -y stow
+          fi
+
+      - name: make check (empty HOME)
+        run: |
+          export HOME="$RUNNER_TEMP/home"
+          mkdir -p "$HOME"
+          make check
+
+  debian:
+    name: Debian install (idempotent) + Neovim
+    runs-on: ubuntu-latest
+    container: debian:stable
+    env:
+      # Avoid GitHub API rate limits when mise downloads tools.
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Prepare container
+        run: |
+          apt-get update
+          apt-get install -y git sudo make ca-certificates curl
+          useradd -m -s /bin/bash ci
+          echo 'ci ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/ci
+
+      - uses: actions/checkout@v4
+
+      - name: Hand checkout to non-root user
+        run: chown -R ci:ci "$GITHUB_WORKSPACE"
+
+      - name: Seed an existing ~/.bashrc
+        run: sudo -u ci -H bash -c 'printf "# pre-existing\nexport FOO=1\n" > ~/.bashrc'
+
+      - name: make debian (1st run)
+        run: sudo -u ci -H --preserve-env=GITHUB_TOKEN make -C "$GITHUB_WORKSPACE" debian
+
+      - name: make debian (2nd run)
+        run: sudo -u ci -H --preserve-env=GITHUB_TOKEN make -C "$GITHUB_WORKSPACE" debian
+
+      - name: Verify ~/.bashrc
+        run: |
+          rc=/home/ci/.bashrc
+          grep -qxF 'export FOO=1' "$rc"
+          count=$(grep -c 'debian/bash_config.sh' "$rc")
+          echo "source lines: $count"
+          test "$count" -eq 1
+
+      - name: Tools on PATH in an interactive shell
+        run: |
+          sudo -u ci -H bash -ic \
+            'for c in nvim mise atuin lazygit zoxide tree-sitter rg fzf stow; do command -v "$c" || exit 1; done'
+
+      - name: Neovim headless smoke test
+        run: |
+          sudo -u ci -H --preserve-env=GITHUB_TOKEN bash -ic \
+            'nvim --headless "+Lazy! sync" +qa && nvim --headless +qa 2>&1 | tee /tmp/nvim.log && ! grep -qE "^E[0-9]+:|Error detected" /tmp/nvim.log'

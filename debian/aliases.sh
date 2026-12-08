@@ -1,4 +1,6 @@
+# shellcheck shell=bash
 alias_if_exists() {
+  # shellcheck disable=SC2139 # expand now: alias target is fixed at definition
   command -v "$1" >/dev/null 2>&1 && alias "$2=$1"
 }
 
