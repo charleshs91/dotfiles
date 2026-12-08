@@ -32,8 +32,8 @@ MISE_TOOLS=(
 
 apt_install() {
   info "Installing apt packages: ${APT_INSTALLS[*]}"
-  sudo apt update
-  sudo apt install -y "${APT_INSTALLS[@]}"
+  sudo apt-get update
+  sudo apt-get install -y "${APT_INSTALLS[@]}"
 }
 
 install_mise() {
@@ -47,8 +47,8 @@ install_mise() {
     | sudo tee /etc/apt/keyrings/mise-archive-keyring.asc > /dev/null
   echo "deb [signed-by=/etc/apt/keyrings/mise-archive-keyring.asc] https://mise.jdx.dev/deb stable main" \
     | sudo tee /etc/apt/sources.list.d/mise.list > /dev/null
-  sudo apt update
-  sudo apt install -y mise
+  sudo apt-get update
+  sudo apt-get install -y mise
 }
 
 install_mise_tools() {
@@ -81,7 +81,7 @@ append_line_if_missing() {
   local line="$1"
 
   if grep -qxF "$line" "$SHELL_CONFIG_FILE"; then
-    return
+    return 1
   fi
 
   if [[ -s "$SHELL_CONFIG_FILE" && $(tail -c 1 "$SHELL_CONFIG_FILE") != "" ]]; then
@@ -100,9 +100,11 @@ main() {
   install_mise_tools
   install_bash_preexec
 
-  append_line_if_missing "source \"${SCRIPT_DIR}/bash_config.sh\""
-
-  info "Shell config updated. Restart your shell or run: source '$SHELL_CONFIG_FILE'"
+  if append_line_if_missing "source \"${SCRIPT_DIR}/bash_config.sh\""; then
+    info "Shell config updated. Restart your shell or run: source '$SHELL_CONFIG_FILE'"
+  else
+    info "Shell config already sources bash_config.sh; left unchanged."
+  fi
 }
 
 main "$@"
