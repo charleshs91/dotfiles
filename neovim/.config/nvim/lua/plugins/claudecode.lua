@@ -3,9 +3,12 @@ return {
   dependencies = { "folke/snacks.nvim" },
   -- Only enable when the Claude Code CLI is installed.
   cond = function()
-    return vim.fn.executable("claude") == 1
+    return require("config.util").has("claude")
   end,
-  config = true,
+  -- Use the resolved path so a fallback-dir install also launches.
+  opts = function()
+    return { terminal_cmd = require("config.util").exepath("claude") }
+  end,
   -- `cmd` lets lazy.nvim create command stubs that load the plugin on first use,
   -- so `:ClaudeCode` and friends work on a fresh start. Without it, a keys-only
   -- spec defers loading until a <leader>a* mapping is pressed and the commands
