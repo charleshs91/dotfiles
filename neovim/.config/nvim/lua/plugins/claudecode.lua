@@ -1,6 +1,10 @@
 return {
   "coder/claudecode.nvim",
   dependencies = { "folke/snacks.nvim" },
+  -- Only enable when the Claude Code CLI is installed.
+  cond = function()
+    return vim.fn.executable("claude") == 1
+  end,
   config = true,
   -- `cmd` lets lazy.nvim create command stubs that load the plugin on first use,
   -- so `:ClaudeCode` and friends work on a fresh start. Without it, a keys-only
