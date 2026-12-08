@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-source "$(dirname "$0")/lib/common.sh"
+source "$(dirname "$0")/../lib/common.sh"
 
 ROOT="$(repo_root)"
 

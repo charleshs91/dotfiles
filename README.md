@@ -29,6 +29,14 @@ This command will remove the symlinks from the home directory.
 stow -d ./macos -t $HOME -D .
 ```
 
+### Debian (LXC)
+
+```bash
+make debian
+```
+
+Installs tools (apt, mise, atuin, zoxide, Neovim AppImage), sources `debian/bash_config.sh` from `~/.bashrc`, and stows the Neovim config.
+
 ### Ignoring files 
 
 Specify paths in `.stow-local-ignore` file. These files/directories will not be symlinked by stow.
