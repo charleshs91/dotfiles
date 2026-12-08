@@ -10,6 +10,7 @@ SHELL_CONFIG_FILE="$HOME/.bashrc"
 APT_INSTALLS=(
   bat
   btop
+  build-essential
   curl
   eza
   fd-find
