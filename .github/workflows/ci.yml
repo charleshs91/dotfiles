@@ -44,28 +44,43 @@ jobs:
           ./actionlint -color
 
   stow:
-    name: Stow dry-run (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
+    name: Stow dry-run
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
       - name: Install stow
-        run: |
-          if [[ "$RUNNER_OS" == macOS ]]; then
-            brew install stow
-          else
-            sudo apt-get update && sudo apt-get install -y stow
-          fi
+        run: sudo apt-get update && sudo apt-get install -y stow
 
       - name: make check (empty HOME)
         run: |
           export HOME="$RUNNER_TEMP/home"
           mkdir -p "$HOME"
           make check
+
+  macos:
+    # Manual only: hosted macOS runners often queue for a long time.
+    name: macOS checks
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install stow
+        run: brew install stow
+
+      - name: make check (empty HOME)
+        run: |
+          export HOME="$RUNNER_TEMP/home"
+          mkdir -p "$HOME"
+          make check
+
+      - name: zsh syntax
+        run: |
+          for f in macos/.zshrc macos/.zprofile macos/.zshenv macos/.config/zsh/*.sh; do
+            zsh -n "$f"
+          done
 
   debian:
     name: Debian install (idempotent) + Neovim
