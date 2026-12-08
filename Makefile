@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: help setup macos neovim doctor check
+.PHONY: help setup macos debian neovim doctor check
 
 help:
 	@echo "Usage: make <target>"
@@ -9,6 +9,7 @@ help:
 	@echo "  setup   - Clone required repositories"
 	@echo "  neovim  - Install Neovim configuration"
 	@echo "  macos   - Install symlinks for macOS environment"
+	@echo "  debian  - Install tools and bash config on Debian (LXC)"
 	@echo "  doctor  - Check required tools and config"
 	@echo "  check   - Dry-run stow operations"
 
@@ -17,6 +18,10 @@ setup:
 
 macos: setup neovim
 	bash scripts/macos.sh
+
+debian:
+	bash debian/install.sh
+	$(MAKE) neovim
 
 neovim:
 	bash scripts/neovim.sh

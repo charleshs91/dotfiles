@@ -6,6 +6,7 @@ Dotfiles managed with GNU Stow. `macos/` and `neovim/` are Stow packages mirrori
 
 - `macos/`: shell, Git, tmux, WezTerm, Homebrew, and zsh config.
 - `neovim/`: config at `neovim/.config/nvim/`; core in `lua/config/`, plugins in `lua/plugins/`.
+- `debian/`: Debian/LXC bootstrap (formerly kdshell): `install.sh` installs tools via apt/mise and appends a `source` line for `bash_config.sh` to `~/.bashrc`; `aliases.sh` holds bash aliases. Keep it safe to rerun: never overwrite `~/.bashrc`, avoid duplicate lines, guard tool init.
 - `scripts/`: Bash automation; shared helpers in `scripts/lib/common.sh`.
 - Treat `delta/` and `git-fuzzy/` as external unless explicitly changing them.
 
@@ -15,6 +16,7 @@ Dotfiles managed with GNU Stow. `macos/` and `neovim/` are Stow packages mirrori
 - `make setup`: clone external repos.
 - `make neovim`: install/link Neovim config.
 - `make macos`: setup + Neovim + macOS Stow links.
+- `make debian`: Debian tools + bash config + Neovim links.
 - `make doctor`: check required/optional tools.
 - `make check`: dry-run Stow.
 
@@ -26,7 +28,7 @@ Follow `.editorconfig`: UTF-8, LF, final newline, trimmed trailing whitespace, 2
 
 ## Validation
 
-No formal tests. Run `make doctor` and `make check`. For Neovim, open `nvim` and verify Lazy/plugin changes. For shell, test in a fresh/disposable zsh.
+No formal tests. Run `make doctor` and `make check`. For Neovim, open `nvim` and verify Lazy/plugin changes. For shell, test in a fresh/disposable zsh. For `debian/`, run `bash -n debian/*.sh`; when practical, run `make debian` twice in a disposable Debian LXC with an existing `~/.bashrc`.
 
 ## Commits/PRs
 
