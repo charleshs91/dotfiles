@@ -9,6 +9,7 @@ function M.setup(config)
   config.keys = {
     -- Window
     { key = "n", mods = "SHIFT|SUPER", action = act.SpawnWindow },
+    { key = "h", mods = "CMD|OPT", action = act.HideApplication },
 
     -- Tab
     { key = "l", mods = "CMD|SHIFT", action = act.ActivateTabRelative(1) },
