@@ -5,6 +5,10 @@
 -- Add an alternative way to exit the edit mode
 vim.api.nvim_set_keymap("i", "jk", "<Esc>", { noremap = false })
 
+-- Display-line movement and line-wise navigation
+vim.keymap.set("n", "j", "gj", { desc = "Down display line" })
+vim.keymap.set("n", "k", "gk", { desc = "Up display line" })
+
 -- Center the cursor when scrolling
 vim.keymap.set("n", "<C-f>", "<C-f>zz", { desc = "Scroll down a page and center cursor" })
 vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Scroll down half page and center cursor" })
