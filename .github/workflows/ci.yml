@@ -85,7 +85,7 @@ jobs:
   debian:
     name: Debian install (idempotent) + Neovim
     runs-on: ubuntu-latest
-    container: debian:stable
+    container: public.ecr.aws/docker/library/debian:stable
     env:
       # Avoid GitHub API rate limits when mise downloads tools.
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
