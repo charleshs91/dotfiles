@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: help setup macos debian neovim doctor check
+.PHONY: help setup macos debian neovim doctor check brew-dump
 
 help:
 	@echo "Usage: make <target>"
@@ -12,6 +12,7 @@ help:
 	@echo "  debian  - Install tools and bash config on Debian (LXC)"
 	@echo "  doctor  - Check required tools and config"
 	@echo "  check   - Dry-run stow operations"
+	@echo "  brew-dump - Dump installed Homebrew packages to macos/.Brewfile"
 
 setup:
 	bash scripts/clone-repos.sh
@@ -31,3 +32,6 @@ doctor:
 
 check:
 	bash scripts/check.sh
+
+brew-dump:
+	bash scripts/brew-dump.sh
