@@ -37,7 +37,7 @@ end, { desc = "Changed files into quickfix list" })
 vim.keymap.set("n", "<leader>gq", "<cmd>GitChangesQf<cr>", { desc = "Changed files → quickfix" })
 
 -- Delete a quickfix entry: line under cursor in the quickfix window, current file elsewhere
-vim.keymap.set("n", "<leader>qx", function()
+vim.keymap.set("n", "<leader>xd", function()
   local items = vim.fn.getqflist({ items = 1 }).items
   if #items == 0 then
     return
