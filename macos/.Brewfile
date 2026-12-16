@@ -1,11 +1,7 @@
-tap "codecrafters-io/tap"
-tap "gromgit/brewtils"
-tap "jesseduffield/lazygit"
-tap "radulucut/cleed"
-tap "sst/tap"
-tap "xcodesorg/made"
-# Download with resuming and segmented downloading
-brew "aria2"
+tap "asmvik/formulae", "https://github.com/asmvik/homebrew-formulae.git", trusted: true
+tap "gromgit/brewtils", trusted: true
+tap "my-monkeys/tap"
+tap "zennotes/tap", trusted: { casks: ["zennotes"] }
 # Improved shell history for zsh, bash, fish and nushell
 brew "atuin", restart_service: :changed
 # Clone of cat(1) with syntax highlighting and Git integration
@@ -16,8 +12,14 @@ brew "bat-extras"
 brew "btop"
 # Cross-platform make
 brew "cmake"
-# Isolated development environments using Docker
-brew "docker-compose"
+# Container runtimes on MacOS (and Linux) with minimal setup
+brew "colima"
+# Get a file from an HTTP, HTTPS or FTP server
+brew "curl"
+# Pack, ship and run any application as a lightweight container
+brew "docker"
+# Command-line DNS Client for Humans
+brew "doggo"
 # Modern, maintained replacement for ls
 brew "eza"
 # Simple, fast and user-friendly alternative to find
@@ -28,6 +30,8 @@ brew "ffmpeg"
 brew "fzf"
 # Disk usage analyzer with console interface written in Go
 brew "gdu"
+# GNU internationalization (i18n) and localization (l10n) library
+brew "gettext"
 # GitHub command-line tool
 brew "gh"
 # Distributed revision control system
@@ -36,18 +40,30 @@ brew "git"
 brew "git-delta"
 # Git extension for versioning large files
 brew "git-lfs"
+# Agent multiplexer that lives in your terminal
+brew "herdr"
 # Tools and libraries to manipulate images in select formats
 brew "imagemagick"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
+# Lazier way to manage everything docker
+brew "lazydocker"
 # Simple terminal UI for git commands
 brew "lazygit"
+# LLVM's OpenMP runtime library
+brew "libomp"
+# Find what models run on your hardware
+brew "llmfit"
 # Powerful, lightweight programming language
 brew "lua"
 # Package manager for the Lua programming language
 brew "luarocks"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
+# Small build system for use with gyp or CMake
+brew "ninja"
+# Port scanning utility for large networks
+brew "nmap"
 # Interactive GPU process monitor
 brew "nvtop"
 # Package compiler and linker metadata toolkit
@@ -72,16 +88,18 @@ brew "stow"
 brew "swiftformat"
 # Swift toolchain installer and manager
 brew "swiftly"
+# Interactive TUI for Homebrew
+brew "taproom"
 # Very fast implementation of tldr in Rust
 brew "tealdeer"
-# Programmatically correct mistyped console commands
-brew "thefuck"
 # Terminal multiplexer
 brew "tmux"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
 # Parser generator tool
 brew "tree-sitter-cli"
+# Code review TUI with vim keybindings
+brew "tuicr"
 # Watch files and take action when they change
 brew "watchman"
 # Internet file retriever
@@ -90,22 +108,24 @@ brew "wget"
 brew "xcbeautify"
 # Build server protocol implementation for integrating Xcode with sourcekit-lsp
 brew "xcode-build-server"
+# Command-line tool to install and switch between multiple versions of Xcode
+brew "xcodes"
 # Friendly and fast tool for sending HTTP requests
 brew "xh"
+# Blazing fast terminal file manager written in Rust, based on async I/O
+brew "yazi"
 # Process YAML, JSON, XML, CSV and properties documents from the CLI
 brew "yq"
-# Plain text note-taking assistant
-brew "zk"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
 # Fish-like fast/unobtrusive autosuggestions for zsh
 brew "zsh-autosuggestions"
 # Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
-# Interactive TUI for Homebrew
-brew "gromgit/brewtils/taproom"
-# Install and switch between multiple versions of Xcode
-brew "xcodesorg/made/xcodes"
+# Simple hotkey-daemon for macOS.
+brew "asmvik/formulae/skhd"
+# A tiling window manager for macOS based on binary space partitioning.
+brew "asmvik/formulae/yabai"
 # Application launcher and productivity software
 cask "alfred"
 # Local-first and end-to-end encrypted notes app
@@ -118,33 +138,30 @@ cask "blackhole-2ch"
 cask "brave-browser"
 # E-books management software
 cask "calibre"
-# OpenAI's official ChatGPT desktop app
-cask "chatgpt"
-# Terminal-based AI coding assistant
-cask "claude-code@latest"
-# OpenAI's coding agent that runs in your terminal
-cask "codex"
-# OpenAI's Codex desktop app for managing coding agents
-cask "codex-app"
+# Free app that makes your Internet safer
+cask "cloudflare-warp"
 # Reclaim storage used for Xcode caches
 cask "devcleaner"
 # Voice and text chat software
 cask "discord"
-# App to build and share containerised applications and microservices
-cask "docker-desktop"
 # Collaborative team software
 cask "figma"
 # Waterfall-style image viewer
 cask "flowvision"
+# Fira Code patched with Nerd Fonts developer icons
 cask "font-fira-code-nerd-font"
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
+# Meslo LG patched with Nerd Fonts developer icons
 cask "font-meslo-lg-nerd-font"
+# Five monospaced coding families with matching character widths
 cask "font-monaspace"
-# GIT client
+# Git client
 cask "fork"
-# 2D and 3D game engine
-cask "godot"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
 # Free and open-source media player
 cask "iina"
 # JetBrains tools manager
@@ -155,31 +172,34 @@ cask "notion"
 cask "obs"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
-# Team communication and collaboration software
-cask "slack"
+# AI usage tracker for Cursor, Claude Code, Codex, Copilot and more
+cask "openusage"
+# Privacy-first voice-to-text dictation with AI agents
+cask "openwhispr"
+# Removes animations when switching between Spaces
+cask "space-rabbit"
 # Music streaming service
 cask "spotify"
-# Minimal GUI for AI code agents
-cask "t3-code"
 # Messaging app with a focus on speed and security
 cask "telegram"
 # Binary releases of VS Code without MS branding/telemetry/licensing
 cask "vscodium"
 # GPU-accelerated cross-platform terminal emulator and multiplexer
 cask "wezterm@nightly"
-# Lossless audio decoder
-cask "xld"
+# Video communication and virtual meeting platform
+cask "zoom"
+vscode "anthropic.claude-code"
 vscode "asvetliakov.vscode-neovim"
 vscode "bradlc.vscode-tailwindcss"
-vscode "codeium.codeium"
 vscode "dbaeumer.vscode-eslint"
 vscode "dsznajder.es7-react-js-snippets"
 vscode "eamodio.gitlens"
 vscode "editorconfig.editorconfig"
 vscode "esbenp.prettier-vscode"
+vscode "golang.go"
 vscode "jdinhlife.gruvbox"
-vscode "kilocode.kilo-code"
 vscode "llvm-vs-code-extensions.lldb-dap"
+vscode "llvm-vs-code-extensions.vscode-clangd"
 vscode "mkhl.shfmt"
 vscode "orta.vscode-jest"
 vscode "pkief.material-icon-theme"
@@ -191,15 +211,10 @@ vscode "timonwong.shellcheck"
 vscode "vadimcn.vscode-lldb"
 vscode "vknabel.vscode-swiftformat"
 vscode "yzhang.markdown-all-in-one"
-vscode "ziglang.vscode-zig"
 go "cmd/go"
 go "cmd/gofmt"
 cargo "cargo-deny"
 cargo "crown"
 cargo "rustlings"
 cargo "taplo-cli"
-npm "@earendil-works/pi-coding-agent"
-npm "corepack"
-npm "pi-obsidian-vault"
-npm "pi-subagents"
-npm "pi-web-access"
+uv "pymobiledevice3"
