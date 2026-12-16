@@ -7,6 +7,9 @@ function M.setup(config)
   config.disable_default_key_bindings = true
   config.leader = { key = "a", mods = "CTRL", timeout_milliseconds = 2000 }
   config.keys = {
+    -- Reload config
+    { key = "R", mods = "LEADER", action = wezterm.action.ReloadConfiguration },
+
     -- Window
     { key = "n", mods = "SHIFT|SUPER", action = act.SpawnWindow },
     { key = "h", mods = "CMD|OPT", action = act.HideApplication },
